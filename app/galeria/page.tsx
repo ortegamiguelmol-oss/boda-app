@@ -7,7 +7,7 @@ const CLAVE_CORRECTA = "CARMENMIGUEL2027";
 export default function Galeria() {
 
   const [clave, setClave] = useState("");
-  const [acceso, setAcceso] = useState(false);
+  const [acceso, setAcceso] = useState<boolean | null>(null);
 
   const [archivo, setArchivo] = useState<File | null>(null);
   const [fotos, setFotos] = useState<any[]>([]);
@@ -41,20 +41,23 @@ export default function Galeria() {
 
   useEffect(() => {
 
-    const guardada = localStorage.getItem(
-      "accesoGaleria"
-    );
+  const guardada = localStorage.getItem(
+    "accesoGaleria"
+  );
 
+  if (guardada === "true") {
 
-    if (guardada === "true") {
+    setAcceso(true);
 
-      setAcceso(true);
+    cargarFotos();
 
-      cargarFotos();
+  } else {
 
-    }
+    setAcceso(false);
 
-  }, []);
+  }
+
+}, []);
 
 
 
@@ -152,7 +155,9 @@ export default function Galeria() {
 
 
 
-
+  if (acceso === null) {
+   return null;
+  }
 
   if (!acceso) {
 
