@@ -1,131 +1,110 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import cloudinary from "@/lib/cloudinary";
 
 
+// OBTENER FOTOS
 export async function GET() {
+  try {
+    const resultado = await cloudinary.search
+      .expression("folder:boda")
+      .sort_by("created_at", "desc")
+      .max_results(100)
+      .execute();
 
-  const { data, error } = await supabase
-    .from("fotos")
-    .select("*")
-    .order("numero", { ascending: true });
+
+    const fotos = resultado.resources.map((foto: any) => ({
+      id: foto.asset_id,
+      url: foto.secure_url,
+    }));
 
 
-  if (error) {
+    return NextResponse.json(fotos);
+
+  } catch (error) {
+
+    console.error(error);
+
     return NextResponse.json(
-      { error: error.message },
+      { error: "Error obteniendo fotos" },
       { status: 500 }
     );
+
   }
-
-
-  return NextResponse.json(data);
-
 }
 
 
 
+// SUBIR FOTO
 export async function POST(request: Request) {
 
-  const formData = await request.formData();
+  try {
 
-  const archivo = formData.get("foto") as File;
+    const formData = await request.formData();
 
-
-  if (!archivo) {
-    return NextResponse.json(
-      { error: "No se ha recibido ninguna foto" },
-      { status: 400 }
-    );
-  }
+    const archivo = formData.get("foto") as File;
 
 
+    if (!archivo) {
 
-  // Buscar el último número utilizado
-
-  const { data } = await supabase
-    .from("fotos")
-    .select("numero")
-    .order("numero", { ascending: false })
-    .limit(1);
-
-
-
-  let numero = 0;
-
-
-  if (data && data.length > 0) {
-    numero = data[0].numero + 1;
-  }
-
-
-
-  // Crear nombre 0000.jpg, 0001.jpg...
-
-  const nombreArchivo =
-    numero.toString().padStart(4, "0") + ".jpg";
-
-
-
-  // Convertir imagen
-
-  const buffer = Buffer.from(
-    await archivo.arrayBuffer()
-  );
-
-
-
-  // Subir a Supabase Storage
-
-  const subida =
-    await supabase.storage
-      .from("fotos-boda")
-      .upload(
-        nombreArchivo,
-        buffer,
-        {
-          contentType: "image/jpeg"
-        }
+      return NextResponse.json(
+        { error: "No se ha recibido ninguna foto" },
+        { status: 400 }
       );
 
+    }
 
 
-  if (subida.error) {
+    const buffer = Buffer.from(
+      await archivo.arrayBuffer()
+    );
+
+
+
+    const subida = await new Promise<any>(
+      (resolve, reject) => {
+
+        cloudinary.uploader.upload_stream(
+          {
+            folder: "boda",
+            resource_type: "image",
+          },
+
+          (error, result) => {
+
+            if (error) {
+              reject(error);
+            } else {
+              resolve(result);
+            }
+
+          }
+
+        ).end(buffer);
+
+      }
+    );
+
+
+
+    return NextResponse.json({
+
+      ok: true,
+
+      url: subida.secure_url,
+
+    });
+
+
+  } catch (error) {
+
+    console.error(error);
+
 
     return NextResponse.json(
-      { error: subida.error.message },
+      { error: "Error subiendo foto" },
       { status: 500 }
     );
 
   }
-
-
-
-  // Obtener URL pública
-
-  const url =
-    supabase.storage
-      .from("fotos-boda")
-      .getPublicUrl(nombreArchivo)
-      .data
-      .publicUrl;
-
-
-
-  // Guardar información en la tabla
-
-  await supabase
-    .from("fotos")
-    .insert({
-      numero,
-      nombre: nombreArchivo,
-      url
-    });
-
-
-
-  return NextResponse.json({
-    ok: true,
-    nombre: nombreArchivo
-  });
 
 }
