@@ -2,9 +2,9 @@ export default function Timeline() {
 
   const momentos = [
     {
-      hora: "12:30",
-      titulo: "Llegada de invitados",
-      descripcion: "Recepción de los invitados y bienvenida."
+      hora: "12:00",
+      titulo: "Última salida del autobús",
+      descripcion: "Salida del autobús desde el punto de encuentro(enfrente del IAACC Pablo Serrano) hacia el lugar del enlace."
     },
     {
       hora: "13:00",
@@ -12,24 +12,24 @@ export default function Timeline() {
       descripcion: "Comienza la ceremonia de la boda."
     },
     {
-      hora: "14:00",
-      titulo: "Sesión de fotos",
-      descripcion: "Fotos de los novios y familiares."
-    },
-    {
-      hora: "14:30",
+      hora: "14:15",
       titulo: "Cóctel",
-      descripcion: "Aperitivos, música y momento para disfrutar juntos."
+      descripcion: "Tiempo para picar algo, tomar la primera cerveza y empezar a ponernos al día."
     },
     {
-      hora: "16:00",
+      hora: "16:30",
       titulo: "Banquete",
-      descripcion: "Comida y celebración con todos los invitados."
+      descripcion: "Nos sentamos a comer, beber y disfrutas con calma."
     },
     {
-      hora: "19:00",
-      titulo: "Fiesta",
-      descripcion: "Música, baile y mucha diversión."
+      hora: "19:30",
+      titulo: "Fiesta, baile y barra libre😉",
+      descripcion: "Apertura de la pista de baile, música y copas hasta que el cuerpo aguante (o el bus se nos lleve)."
+    },
+    {
+      hora: "23:45",
+      titulo: "Autobús de vuelta",
+      descripcion: "Salida de los autobuses con destino a Zaragoza."
     }
   ];
 
