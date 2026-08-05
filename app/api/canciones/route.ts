@@ -1,41 +1,51 @@
+import { put, list } from "@vercel/blob";
+import { Resend } from "resend";
 import { NextResponse } from "next/server";
-import { list, put } from "@vercel/blob";
 
 
 const ARCHIVO = "canciones.json";
 
 
+const resend = new Resend(
+  process.env.RESEND_API_KEY
+);
 
-export async function GET() {
+
+
+async function obtenerCanciones() {
 
   try {
 
-    const archivos = await list({
-      prefix: ARCHIVO
-    });
+    const blobs = await list();
+
+    const archivo = blobs.blobs.find(
+      (blob) => blob.pathname === ARCHIVO
+    );
 
 
-    if (archivos.blobs.length === 0) {
+    if (!archivo) {
 
-      return NextResponse.json([]);
+      return [];
 
     }
 
 
     const respuesta = await fetch(
-      archivos.blobs[0].url
+      archivo.url,
+      {
+        cache: "no-store"
+      }
     );
 
 
-    const canciones = await respuesta.json();
+    return await respuesta.json();
 
 
-    return NextResponse.json(canciones);
+  } catch (error) {
 
+    console.log(error);
 
-  } catch {
-
-    return NextResponse.json([]);
+    return [];
 
   }
 
@@ -45,75 +55,174 @@ export async function GET() {
 
 
 
-export async function POST(request: Request) {
+export async function GET() {
 
+  const canciones = await obtenerCanciones();
 
-  const { cancion } = await request.json();
+  return NextResponse.json(
+    canciones
+  );
 
-
-  if (!cancion) {
-
-    return NextResponse.json(
-      {error:"Canción vacía"},
-      {status:400}
-    );
-
-  }
+}
 
 
 
-  let canciones:string[] = [];
 
+
+
+
+export async function POST(
+  request: Request
+) {
 
 
   try {
 
-    const archivos = await list({
-      prefix: ARCHIVO
+
+    const datos = await request.json();
+
+
+    const nuevaCancion =
+      datos.cancion?.trim();
+
+
+
+    if (!nuevaCancion) {
+
+      return NextResponse.json(
+        {
+          error: "Canción vacía"
+        },
+        {
+          status:400
+        }
+      );
+
+    }
+
+
+
+    let canciones =
+      await obtenerCanciones();
+
+
+
+    canciones.push(
+      nuevaCancion
+    );
+
+
+
+    canciones =
+      canciones.sort(
+        (a:string,b:string)=>
+        a.localeCompare(b)
+      );
+
+
+
+
+
+    await put(
+
+      ARCHIVO,
+
+      JSON.stringify(
+        canciones
+      ),
+
+      {
+
+        access:"public",
+
+        addRandomSuffix:false,
+
+        allowOverwrite:true
+
+      }
+
+    );
+
+
+
+
+
+    await resend.emails.send({
+
+      from:
+      "Boda Carmen y Miguel <onboarding@resend.dev>",
+
+
+      to:
+      [
+        "checacarmen25@gmail.com"
+      ],
+
+
+      subject:
+      "🎵 Nueva lista de canciones de boda",
+
+
+      html:
+
+      `
+
+      <h2>🎵 Canciones sugeridas para la boda</h2>
+
+
+      <p>
+      Lista actualizada:
+      </p>
+
+
+      <ul>
+
+      ${
+        canciones.map(
+          (c:string)=>
+          `<li>${c}</li>`
+        ).join("")
+      }
+
+      </ul>
+
+      `
+
     });
 
 
-    if(archivos.blobs.length>0){
-
-      const respuesta = await fetch(
-        archivos.blobs[0].url
-      );
-
-      canciones = await respuesta.json();
-
-    }
-
-
-  } catch {}
 
 
 
-  canciones.push(cancion);
+    return NextResponse.json(
+      {
+        ok:true,
+        canciones
+      }
+    );
 
 
 
-  canciones = canciones
-    .map(c=>c.trim())
-    .filter(Boolean)
-    .sort((a,b)=>a.localeCompare(b));
+  } catch(error) {
 
 
+    console.log(error);
 
 
-  await put(
-    ARCHIVO,
-    JSON.stringify(canciones),
-    {
-      access:"public",
-      allowOverwrite:true
-    }
-  );
+    return NextResponse.json(
+
+      {
+        error:"Error interno"
+      },
+
+      {
+        status:500
+      }
+
+    );
 
 
-
-  return NextResponse.json({
-    ok:true
-  });
+  }
 
 
 }
