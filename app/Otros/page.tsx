@@ -33,35 +33,61 @@ export default function Otros() {
 
 
 
-  async function enviarCancion(e: React.FormEvent<HTMLFormElement>) {
+async function enviarCancion(e: React.FormEvent<HTMLFormElement>) {
 
-    e.preventDefault();
-
-
-    await fetch(
-      "/api/canciones",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          cancion
-        })
-      }
-    );
+  e.preventDefault();
 
 
-    setCancion("");
+  const respuesta = await fetch(
+    "/api/canciones",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        cancion
+      })
+    }
+  );
 
-    cargarCanciones();
 
+  if (!respuesta.ok) {
 
-    // Enviar también el correo mediante FormSubmit
-
-    e.currentTarget.submit();
+    alert("Error guardando la canción");
+    return;
 
   }
+
+
+
+  await fetch(
+    "https://formsubmit.co/ajax/checacarmen25@gmail.com",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+
+        sugerencias: cancion,
+
+        _subject: "Sugerencias de música"
+
+      })
+    }
+  );
+
+
+  setCancion("");
+
+  cargarCanciones();
+
+
+  alert("¡Canción añadida! 🎵");
+
+}
 
 
 
