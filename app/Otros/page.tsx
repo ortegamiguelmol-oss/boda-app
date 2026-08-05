@@ -8,8 +8,21 @@ export default function Otros() {
 
   const [cancion, setCancion] = useState("");
   const [lista, setLista] = useState<string[]>([]);
+  const [ibanCopiado, setIbanCopiado] = useState(false);
 
+function copiarIBAN() {
 
+  const iban = "ES74 0081 2714 1500 2437 8056";
+
+  navigator.clipboard.writeText(iban);
+
+  setIbanCopiado(true);
+
+  setTimeout(() => {
+    setIbanCopiado(false);
+  }, 2000);
+
+}
 
   async function cargarCanciones() {
 
@@ -287,28 +300,67 @@ async function enviarCancion(e: React.FormEvent<HTMLFormElement>) {
       </div>
 
 
-    <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-lg p-8 mt-12">
+    {/* REGALOS */}
 
-        <h2 className="text-3xl font-serif text-gray-800 text-center">
-          🎁 Regalo
-        </h2>
+<div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-lg p-8 mt-12">
 
-        <p className="text-gray-600 text-center mt-6 leading-relaxed">
-          Vuestra compañía en esta nueva etapa que comenzamos es nuestro regalo.
-          <br />
-          ¡Gracias por ser parte de este nuevo camino!
-        </p>
+  <h2 className="text-3xl font-serif text-gray-800 text-center">
+    🎁 Regalo
+  </h2>
 
-        <p className="text-gray-600 text-center mt-6 leading-relaxed">
-          No obstante, si deseáis tener un detalle con nosotros,
-          os facilitamos nuestro número de cuenta.
-        </p>
 
-        <p className="text-gray-800 text-center mt-8 font-semibold text-lg">
-          ESXX XXXX XXXX XXXX XXXX XXXX
-        </p>
+  <p className="text-gray-600 text-center mt-6 leading-relaxed">
+    Vuestra compañía en esta nueva etapa que comenzamos es nuestro regalo.
+    <br />
+    ¡Gracias por ser parte de este nuevo camino!
+  </p>
 
-      </div>
+
+  <p className="text-gray-600 text-center mt-6 leading-relaxed">
+    No obstante, si deseáis tener un detalle con nosotros,
+    os facilitamos nuestro número de cuenta.
+  </p>
+
+
+
+  <div className="mt-8 flex flex-col items-center gap-4">
+
+
+    <p className="text-gray-800 font-semibold text-lg text-center break-all">
+      ES74 0081 2714 1500 2437 8056
+    </p>
+
+
+    <button
+
+      onClick={copiarIBAN}
+
+      className="
+      bg-pink-600
+      text-white
+      px-8
+      py-3
+      rounded-full
+      shadow-lg
+      hover:bg-pink-700
+      transition
+      "
+
+    >
+
+      {
+        ibanCopiado
+        ? "✅ IBAN copiado"
+        : "📋 Copiar IBAN"
+      }
+
+    </button>
+
+
+  </div>
+
+
+</div>
 
 
     </main>
