@@ -287,6 +287,29 @@ async function enviarCancion(e: React.FormEvent<HTMLFormElement>) {
       </div>
 
 
+    <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-lg p-8 mt-12">
+
+        <h2 className="text-3xl font-serif text-gray-800 text-center">
+          🎁 Regalo
+        </h2>
+
+        <p className="text-gray-600 text-center mt-6 leading-relaxed">
+          Vuestra compañía en esta nueva etapa que comenzamos es nuestro regalo.
+          <br />
+          ¡Gracias por ser parte de este nuevo camino!
+        </p>
+
+        <p className="text-gray-600 text-center mt-6 leading-relaxed">
+          No obstante, si deseáis tener un detalle con nosotros,
+          os facilitamos nuestro número de cuenta.
+        </p>
+
+        <p className="text-gray-800 text-center mt-8 font-semibold text-lg">
+          ESXX XXXX XXXX XXXX XXXX XXXX
+        </p>
+
+      </div>
+
 
     </main>
   );
