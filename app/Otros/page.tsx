@@ -361,7 +361,32 @@ async function enviarCancion(e: React.FormEvent<HTMLFormElement>) {
 
 
 </div>
+<div className="flex justify-center mt-12">
 
+
+        <a
+
+          href="/"
+
+          className="
+          bg-pink-600
+          text-white
+          px-10
+          py-3
+          rounded-full
+          shadow-lg
+          hover:bg-pink-700
+          transition
+          "
+
+        >
+
+          Volver al menú principal
+
+        </a>
+
+
+      </div>
 
     </main>
   );
