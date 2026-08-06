@@ -88,9 +88,9 @@ export default function Ruta() {
       {/* 3. MAPA INTERACTIVO DE GOOGLE MAPS */}
       <div className="max-w-5xl mx-auto">
         <iframe
-          src="https://www.google.com/maps?q=41.652345,-0.887654&z=15&output=embed"
+          src="https://www.google.com/maps/d/u/0/embed?mid=10XG2b6Hp5Yg0KFJU_-3yokjRgRhymgE&ehbc=2E312F"
           width="100%"
-          height="500"
+          height="550"
           loading="lazy"
           className="rounded-3xl shadow-xl"
         />
