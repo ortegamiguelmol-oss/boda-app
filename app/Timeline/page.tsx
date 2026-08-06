@@ -3,18 +3,18 @@ export default function Timeline() {
   const momentos = [
     {
       hora: "12:00",
-      titulo: "Última salida del autobús",
+      titulo: "Salida del autobús",
       descripcion: "Salida del autobús desde el punto de encuentro, situado frente al IAACC Pablo Serrano, con destino al lugar de la ceremonia."
     },
     {
       hora: "13:00",
       titulo: "Ceremonia",
-      descripcion: "Comienza la ceremonia de la boda."
+      descripcion: "Comienza la ceremonia de la boda en la Iglesia de Nuestra Señora de los Ángeles en el municipio de Pedrola."
     },
     {
       hora: "14:15",
       titulo: "Cóctel",
-      descripcion: "Tiempo para picar algo, tomar la primera cerveza y empezar a ponernos al día."
+      descripcion: "Tiempo para picar algo, tomar la primera cerveza y empezar a ponernos al día en los jardines del palacio de los Duques de Villahermosa."
     },
     {
       hora: "16:30",
