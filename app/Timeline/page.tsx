@@ -4,7 +4,7 @@ export default function Timeline() {
     {
       hora: "12:00",
       titulo: "Última salida del autobús",
-      descripcion: "Salida del autobús desde el punto de encuentro(enfrente del IAACC Pablo Serrano) hacia el lugar del enlace."
+      descripcion: "Salida del autobús desde el punto de encuentro, situado frente al IAACC Pablo Serrano, con destino al lugar de la ceremonia."
     },
     {
       hora: "13:00",
@@ -19,12 +19,12 @@ export default function Timeline() {
     {
       hora: "16:30",
       titulo: "Banquete",
-      descripcion: "Nos sentamos a comer, beber y disfrutas con calma."
+      descripcion: "Nos sentamos a comer, beber y disfrutar con calma."
     },
     {
       hora: "19:30",
       titulo: "Fiesta, baile y barra libre😉",
-      descripcion: "Apertura de la pista de baile, música y copas hasta que el cuerpo aguante (o el bus se nos lleve)."
+      descripcion: "Apertura de la pista de baile, música y copas, ¡hasta que el cuerpo aguante (o el bus autobús nos lleve de vuelta)!."
     },
     {
       hora: "23:45",
