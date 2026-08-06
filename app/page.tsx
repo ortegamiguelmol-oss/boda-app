@@ -27,18 +27,6 @@ export default function Home() {
         "
       >
 
-       <h1
-          className="
-          text-3xl
-          font-serif
-          font-bold
-          text-yellow-100
-          drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]
-          "
-        >
-          Tenemos el placer de invitaros a nuestra boda
-        </h1>
-
          <p
           className="
           mt-5
