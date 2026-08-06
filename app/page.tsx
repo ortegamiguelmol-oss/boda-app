@@ -39,7 +39,7 @@ export default function Home() {
         >
           Carmen ❤️ Miguel
         </p>
-      <div className="mt-30">
+      <div className="mt-40">
        <p
           className="
           mt-20
