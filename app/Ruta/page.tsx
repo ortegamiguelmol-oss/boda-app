@@ -1,32 +1,39 @@
 export default function Ruta() {
   const puntos = [
     {
-      nombre: "Museo Pablo Gargallo",
-      coordenadas: "41.652345, -0.887654",
-      lat: "41.652345",
-      lng: "-0.887654",
-      descripcion: "Punto de encuentro"
+      nombre: "Museo IAACC Pablo Serrano",
+      coordenadas: "41.651206, -0.890110",
+      lat: "41.651206",
+      lng: "-0.890110",
+      descripcion: "Punto de encuentro y salida del bus"
     },
     {
-      nombre: "Jardines del Palacio de los Duques de Villahermosa",
-      coordenadas: "41.651234, -0.886321",
-      lat: "41.651234",
-      lng: "-0.886321",
+      nombre: "Iglesia de Nuestra Señora de los Ángeles de Pedrola",
+      coordenadas: "41.7906625, -1.2151889",
+      lat: "41.7906625",
+      lng: "-1.2151889",
       descripcion: "Lugar de la ceremonia"
     },
     {
-      nombre: "Parada del autobús",
-      coordenadas: "41.650876, -0.885432",
-      lat: "41.650876",
-      lng: "-0.885432",
+      nombre: "Jardines del Palacio de los Duques de Villahermosa",
+      coordenadas: "41.7897039, -1.2142679",
+      lat: "41.7897039",
+      lng: "-1.2142679",
+      descripcion: "Lugar del cóctel, banquete y fiesta"
+    },
+    {
+      nombre: "Salida del autobús de vuelta",
+      coordenadas: "41.7890114, -1.2147557",
+      lat: "41.7890114",
+      lng: "-1.2147557",
       descripcion: "Salida del transporte"
     },
     {
-      nombre: "Lugar de celebración",
+      nombre: "Llegada del autobús de vuelta",
       coordenadas: "41.649123, -0.884567",
-      lat: "41.649123",
-      lng: "-0.884567",
-      descripcion: "Banquete y fiesta"
+      lat: "41.6483399",
+      lng: "-0.8867923",
+      descripcion: "Llegada del bus al paseo Pamplona"
     }
   ];
 

@@ -310,7 +310,7 @@ async function enviarCancion(e: React.FormEvent<HTMLFormElement>) {
 
 
   <p className="text-gray-600 text-center mt-6 leading-relaxed">
-    Vuestra compañía en esta nueva etapa que comenzamos es nuestro regalo.
+    Vuestra compañía en esta nueva etapa que comenzamos es nuestro mejor regalo.
     <br />
     ¡Gracias por ser parte de este nuevo camino!
   </p>
