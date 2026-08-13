@@ -289,13 +289,14 @@ export default function Galeria() {
      <p
           className="
           mt-6
-          text-lg
-          text-white
+          text-center
+          text-black
           font-medium
           drop-shadow-lg
+          mb-5
           "
         >
-          Puedes invluir aquí los momentos únicos de la boda que desees compartir con el resto.
+          Puedes incluir aquí los momentos únicos de la boda que desees compartir con el resto.
         </p>
 
 
