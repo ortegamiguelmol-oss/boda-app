@@ -286,7 +286,17 @@ export default function Galeria() {
       >
         📸 Galería de la boda
       </h1>
-
+     <p
+          className="
+          mt-6
+          text-lg
+          text-white
+          font-medium
+          drop-shadow-lg
+          "
+        >
+          Puedes invluir aquí los momentos únicos de la boda que desees compartir con el resto.
+        </p>
 
 
 
