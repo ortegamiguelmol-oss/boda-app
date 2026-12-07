@@ -26,13 +26,22 @@ function copiarIBAN() {
 
   async function cargarCanciones() {
 
-    const res = await fetch("/api/canciones");
+  const res = await fetch("/api/canciones");
 
-    const datos = await res.json();
+  const datos: string[] = await res.json();
 
-    setLista(datos);
+  const cancionesUnicas = datos.filter(
+    (cancion, index, array) =>
+      index === array.findIndex(
+        (otra) =>
+          otra.trim().toLowerCase() ===
+          cancion.trim().toLowerCase()
+      )
+  );
 
-  }
+  setLista(cancionesUnicas);
+
+}
 
 
 
