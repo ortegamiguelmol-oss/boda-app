@@ -302,6 +302,18 @@ async function enviarCancion(e: React.FormEvent<HTMLFormElement>) {
 
     {/* REGALOS */}
 
+{/* CÓDIGO DE VESTIMENTA */}
+
+<div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-lg p-8 mt-12">
+
+  <img
+    src="/Vestimenta.jpg"
+    alt="Código de vestimenta"
+    className="w-full h-auto rounded-2xl mx-auto"
+  />
+
+</div>
+
 <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-lg p-8 mt-12">
 
   <h2 className="text-3xl font-serif text-gray-800 text-center">
